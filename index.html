@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia IA & Derecho Creativo | Transforma tu Carrera Artística</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');* {
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .card-hover {
+        transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .nav-link {
+        position: relative;
+        transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 100%;
+    }
+    
+    .hero-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    }
+    
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.6);
+        backdrop-filter: blur(5px);
+    }
+    
+    .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    .modal-content {
+        animation: slideUp 0.3s ease;
+    }
+    
+    @keyframes slideUp {
+        from {
+            transform: translateY(50px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+    
+    .section {
+        display: none;
+    }
+    
+    .section.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+    }
+    
+    .stats-counter {
+        font-size: 3rem;
+        font-weight: 800;
+    }
+    
+    .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    
+    .price-tag {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #667eea;
+    }</head>
+<body class="bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50"><!-- HEADER / NAVEGACIÓN -->
+<header class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold gradient-text">
+                    Academia IA & Derecho Creativo
+                </h1>
+                <p class="text-xs sm:text-sm text-gray-600">Powered by Vaquero y Abogados</p>
+            </div>
+            
+            <nav class="hidden md:flex gap-6">
+                <a href="#" class="nav-link active text-gray-700 hover:text-purple-600 font-semibold" onclick="showSection('inicio')">Inicio</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-purple-600 font-semibold" onclick="showSection('academias')">Academias</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-purple-600 font-semibold" onclick="showSection('cursos')">Cursos</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-purple-600 font-semibold" onclick="showSection('marketing')">Marketing</a>
+                <a href="#" class="nav-link text-gray-700 hover:text-purple-600 font-semibold" onclick="showSection('web')">Nombres Web</a>
+            </nav>
+            
+            <button class="md:hidden bg-purple-600 text-white px-4 py-2 rounded-lg" onclick="toggleMenu()">
+                Menú
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- SECCIÓN: INICIO -->
+<section id="inicio" class="section active">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- HERO SECTION -->
+        <div class="hero-gradient text-white p-8 sm:p-12 rounded-3xl text-center mb-12 shadow-2xl">
+            <h2 class="text-4xl sm:text-6xl font-bold mb-4">
+                Transforma tu Carrera Creativa
+            </h2>
+            <p class="text-xl sm:text-2xl mb-8 opacity-90">
+                Domina la IA y protege tu trabajo con conocimiento legal
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-8">
+                <div class="bg-white/20 backdrop-blur-lg px-6 py-4 rounded-xl">
+                    <p class="stats-counter">35+</p>
+                    <p class="text-sm uppercase tracking-wide">Cursos</p>
+                </div>
+                <div class="bg-white/20 backdrop-blur-lg px-6 py-4 rounded-xl">
+                    <p class="stats-counter">5</p>
+                    <p class="text-sm uppercase tracking-wide">Academias</p>
+                </div>
+                <div class="bg-white/20 backdrop-blur-lg px-6 py-4 rounded-xl">
+                    <p class="stats-counter">1000+</p>
+                    <p class="text-sm uppercase tracking-wide">Estudiantes</p>
+                </div>
+            </div>
+            
+            <button class="bg-white text-purple-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-purple-100 transition-all transform hover:scale-105 shadow-xl">
+                Comienza Ahora
+            </button>
+        </div>
+
+        <!-- CARACTERÍSTICAS PRINCIPALES -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl border-2 border-blue-300 card-hover">
+                <div class="text-5xl mb-4">🧠</div>
+                <h3 class="text-2xl font-bold mb-3 text-blue-900">17 Cursos de IA</h3>
+                <p class="text-blue-700">Desde creación de imágenes hasta producción audiovisual completa con las mejores herramientas del mercado</p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl border-2 border-green-300 card-hover">
+                <div class="text-5xl mb-4">⚖️</div>
+                <h3 class="text-2xl font-bold mb-3 text-green-900">18+ Cursos Legales</h3>
+                <p class="text-green-700">Derechos de autor, compliance, contratos y protección integral de tu trabajo creativo</p>
+            </div>
+            
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl border-2 border-purple-300 card-hover">
+                <div class="text-5xl mb-4">🏆</div>
+                <h3 class="text-2xl font-bold mb-3 text-purple-900">Certificaciones</h3>
+                <p class="text-purple-700">Reconocimiento oficial y validación profesional de tus nuevas habilidades</p>
+            </div>
+        </div>
+
+        <!-- ¿POR QUÉ ELEGIRNOS? -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl mb-12">
+            <h2 class="text-4xl font-bold text-center mb-8 gradient-text">¿Por qué elegirnos?</h2>
+            
+            <div class="grid sm:grid-cols-2 gap-6">
+                <div class="flex gap-4 items-start">
+                    <div class="flex-shrink-0 text-green-500 text-2xl">✓</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">Instructores Expertos</h4>
+                        <p class="text-gray-600">Profesionales activos en la industria con años de experiencia</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 items-start">
+                    <div class="flex-shrink-0 text-green-500 text-2xl">✓</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">Proyectos Reales</h4>
+                        <p class="text-gray-600">Portfolio profesional completo al finalizar cada curso</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 items-start">
+                    <div class="flex-shrink-0 text-green-500 text-2xl">✓</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">Tecnología de Punta</h4>
+                        <p class="text-gray-600">Acceso a herramientas premium: MidJourney, Runway, Adobe y más</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 items-start">
+                    <div class="flex-shrink-0 text-green-500 text-2xl">✓</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">Protección Legal</h4>
+                        <p class="text-gray-600">Aprende a registrar y defender tu propiedad intelectual</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 items-start">
+                    <div class="flex-shrink-0 text-green-500 text-2xl">✓</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">Comunidad Activa</h4>
+                        <p class="text-gray-600">Red de networking con otros creadores y profesionales</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 items-start">
+                    <div class="flex-shrink-0 text-green-500 text-2xl">✓</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">Soporte Continuo</h4>
+                        <p class="text-gray-600">Acompañamiento durante y después de tu formación</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TESTIMONIOS -->
+        <div class="mb-12">
+            <h2 class="text-4xl font-bold text-center mb-8 gradient-text">Lo que dicen nuestros estudiantes</h2>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="text-yellow-500">★★★★★</div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"La Academia me cambió la vida. Ahora trabajo como freelance creando arte con IA y sé proteger legalmente todo mi trabajo."</p>
+                    <p class="font-bold">— María González, Artista Digital</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="text-yellow-500">★★★★★</div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"Los cursos de derecho me dieron la seguridad que necesitaba para proteger mi música. Excelente inversión."</p>
+                    <p class="font-bold">— Carlos Ramírez, Productor Musical</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="text-yellow-500">★★★★★</div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"Increíble nivel de los instructores y el material. Aprendí más en 3 meses que en años autodidacta."</p>
+                    <p class="font-bold">— Ana Martínez, Diseñadora</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SECCIÓN: ACADEMIAS -->
+<section id="academias" class="section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-5xl font-bold text-center mb-4 gradient-text">Nuestras Academias</h2>
+        <p class="text-center text-gray-600 text-xl mb-12">Programas integrales de 3 a 6 meses con certificación oficial</p>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- ACADEMIA 1 -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover cursor-pointer" onclick="openModal('academia1')">
+                <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-6 text-white">
+                    <div class="text-4xl mb-3">🎨</div>
+                    <h3 class="text-2xl font-bold mb-2">Academia de Arte Digital con IA</h3>
+                    <div class="flex gap-3 text-sm">
+                        <span class="badge bg-white/20">6 meses</span>
+                        <span class="badge bg-white/20">Intermedio</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="price-tag mb-4">$12,900 MXN</p>
+                    <p class="text-gray-700 mb-6">Domina las herramientas de IA para crear arte profesional desde cero hasta proyectos comerciales</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-start gap-2">
+                            <span class="text-purple-600">📚</span>
+                            <span class="text-sm text-gray-600">5 Módulos especializados</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-purple-600">💼</span>
+                            <span class="text-sm text-gray-600">Portfolio profesional</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-purple-600">🎓</span>
+                            <span class="text-sm text-gray-600">Certificación oficial</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-purple-600 text-white py-3 rounded-lg font-bold hover:bg-purple-700 transition-colors">
+                        Ver Detalles →
+                    </button>
+                </div>
+            </div>
+
+            <!-- ACADEMIA 2 -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover cursor-pointer" onclick="openModal('academia2')">
+                <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-6 text-white">
+                    <div class="text-4xl mb-3">🎬</div>
+                    <h3 class="text-2xl font-bold mb-2">Academia de Producción Audiovisual</h3>
+                    <div class="flex gap-3 text-sm">
+                        <span class="badge bg-white/20">5 meses</span>
+                        <span class="badge bg-white/20">Intermedio-Avanzado</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="price-tag mb-4">$14,500 MXN</p>
+                    <p class="text-gray-700 mb-6">Crea contenido audiovisual profesional usando IA desde guion hasta post-producción</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-start gap-2">
+                            <span class="text-blue-600">📚</span>
+                            <span class="text-sm text-gray-600">5 Módulos de producción</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-blue-600">🎥</span>
+                            <span class="text-sm text-gray-600">Cortometraje final</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-blue-600">🎓</span>
+                            <span class="text-sm text-gray-600">Certificación de Productor</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition-colors">
+                        Ver Detalles →
+                    </button>
+                </div>
+            </div>
+
+            <!-- ACADEMIA 3 -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover cursor-pointer" onclick="openModal('academia3')">
+                <div class="bg-gradient-to-r from-green-500 to-emerald-500 p-6 text-white">
+                    <div class="text-4xl mb-3">⚖️</div>
+                    <h3 class="text-2xl font-bold mb-2">Academia Legal para Creadores</h3>
+                    <div class="flex gap-3 text-sm">
+                        <span class="badge bg-white/20">4 meses</span>
+                        <span class="badge bg-white/20">Básico-Intermedio</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="price-tag mb-4">$9,800 MXN</p>
+                    <p class="text-gray-700 mb-6">Protege tu trabajo creativo y aprende todos los aspectos legales del negocio digital</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-start gap-2">
+                            <span class="text-green-600">📚</span>
+                            <span class="text-sm text-gray-600">5 Módulos legales</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-green-600">📝</span>
+                            <span class="text-sm text-gray-600">Registro real de obras</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-green-600">🎓</span>
+                            <span class="text-sm text-gray-600">Certificación en Derecho</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition-colors">
+                        Ver Detalles →
+                    </button>
+                </div>
+            </div>
+
+            <!-- ACADEMIA 4 -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover cursor-pointer" onclick="openModal('academia4')">
+                <div class="bg-gradient-to-r from-orange-500 to-red-500 p-6 text-white">
+                    <div class="text-4xl mb-3">🎓</div>
+                    <h3 class="text-2xl font-bold mb-2">Master en IA Ética y Derecho</h3>
+                    <div class="flex gap-3 text-sm">
+                        <span class="badge bg-white/20">6 meses</span>
+                        <span class="badge bg-white/20">Avanzado</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="price-tag mb-4">$18,900 MXN</p>
+                    <p class="text-gray-700 mb-6">Programa avanzado que combina IA, ética, derecho y negocios creativos</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-start gap-2">
+                            <span class="text-orange-600">📚</span>
+                            <span class="text-sm text-gray-600">6 Módulos master</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-orange-600">📖</span>
+                            <span class="text-sm text-gray-600">Tesis de investigación</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-orange-600">🎓</span>
+                            <span class="text-sm text-gray-600">Certificación Master</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-orange-600 text-white py-3 rounded-lg font-bold hover:bg-orange-700 transition-colors">
+                        Ver Detalles →
+                    </button>
+                </div>
+            </div>
+
+            <!-- ACADEMIA 5 -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover cursor-pointer" onclick="openModal('academia5')">
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-500 p-6 text-white">
+                    <div class="text-4xl mb-3">🎵</div>
+                    <h3 class="text-2xl font-bold mb-2">Academia de Música y Audio</h3>
+                    <div class="flex gap-3 text-sm">
+                        <span class="badge bg-white/20">4 meses</span>
+                        <span class="badge bg-white/20">Básico-Intermedio</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="price-tag mb-4">$10,500 MXN</p>
+                    <p class="text-gray-700 mb-6">Crea música profesional y diseño de audio usando herramientas de IA de última generación</p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-start gap-2">
+                            <span class="text-indigo-600">📚</span>
+                            <span class="text-sm text-gray-600">5 Módulos musicales</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-indigo-600">💿</span>
+                            <span class="text-sm text-gray-600">Álbum completo</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-indigo-600">🎓</span>
+                            <span class="text-sm text-gray-600">Certificación de Productor</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-indigo-600 text-white py-3 rounded-lg font-bold hover:bg-indigo-700 transition-colors">
+                        Ver Detalles →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN: CURSOS -->
+<section id="cursos" class="section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-5xl font-bold text-center mb-4 gradient-text">Catálogo de Cursos</h2>
+        <p class="text-center text-gray-600 text-xl mb-12">Más de 35 cursos especializados para impulsar tu carrera</p>
+        
+        <!-- TABS -->
+        <div class="flex justify-center gap-4 mb-8 flex-wrap">
+            <button class="px-6 py-3 rounded-full font-bold bg-purple-600 text-white" onclick="showCursoTab('ia')">
+                🧠 Cursos de IA (17)
+            </button>
+            <button class="px-6 py-3 rounded-full font-bold bg-white text-gray-700" onclick="showCursoTab('derecho')">
+                ⚖️ Cursos de Derecho (18+)
+            </button>
+        </div>
+
+        <!-- CURSOS DE IA -->
+        <div id="cursosIA" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                <div class="badge bg-blue-100 text-blue-700 mb-3">Básico</div>
+                <h3 class="text-xl font-bold mb-2">Creación de Imágenes con IA</h3>
+                <p class="text-gray-600 mb-4">30 horas | $3,500 MXN</p>
+                <p class="text-sm text-gray-700 mb-4">MidJourney, DALL-E y Stable Diffusion para imágenes profesionales</p>
+                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700">
+                    Ver Curso
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                <div class="badge bg-green-100 text-green-700 mb-3">Básico-Intermedio</div>
+                <h3 class="text-xl font-bold mb-2">Composición Musical con IA</h3>
+                <p class="text-gray-600 mb-4">25 horas | $3,200 MXN</p>
+                <p class="text-sm text-gray-700 mb-4">Suno, Udio y herramientas para crear música original</p>
+                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700">
+                    Ver Curso
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                <div class="badge bg-yellow-100 text-yellow-700 mb-3">Intermedio</div>
+                <h3 class="text-xl font-bold mb-2">Edición de Video con IA</h3>
+                <p class="text-gray-600 mb-4">28 horas | $3,800 MXN</p>
+                <p class="text-sm text-gray-700 mb-4">Runway, Pika Labs para videos profesionales</p>
+                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700">
+                    Ver Curso
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                <div class="badge bg-yellow-100 text-yellow-700 mb-3">Intermedio</div>
+                <h3 class="text-xl font-bold mb-2">Prompting Avanzado</h3>
+                <p class="text-gray-600 mb-4">20 horas | $2,800 MXN</p>
+                <p class="text-sm text-gray-700 mb-4">Técnicas profesionales para resultados consistentes</p>
+                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700">
+Ver Curso
+</button>
+</div><div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                <div class="badge bg-red-100 text-red-700 mb-3">Intermedio-Avanzado</div>
+                <h3 class="text-xl font-bold mb-2">Animación 2D con IA</h3>
+                <p class="text-gray-600 mb-4">32 horas | $4,200 MXN</p>
+                <p class="text-sm text-gray-700 mb-4">Técnicas tradicionales + herramientas de IA</p>
+                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700">
+                    Ver Curso
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                <div class="badge bg-blue-100 text-blue-700 mb-3">Básico</div>
+                <h3 class="text-xl font-bold mb-2">Diseño Gráfico con IA</h3>
+                <p class="text-gray-600 mb-4">24 horas | $3,000 MXN</p>
+                <p class="text-sm text-gray-700 mb-4">Adobe Firefly, Canva AI para diseño comercial</p>
+                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700">
+                    Ver Curso
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                <div class="badge bg-red-100 text-red-700 mb-3">Avanzado</div>
+                <h3 class="text-xl font-bold mb-2">VFX con IA</h3>
+                <p class="text-gray-600 mb-4">35 horas | $4,800 MXN</p>
+                <p class="text-sm text-gray-700 mb-4">Efectos visuales cinematográficos profesionales</p>
+                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700">
+                    Ver Curso
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                <div class="badge bg-green-100 text-green-700 mb-3">Básico-Intermedio</div>
+                <h3 class="text-xl font-bold mb-2">Storyboarding Inteligente</h3>
+                <p class="text-gray-600 mb-4">18 horas | $2,500 MXN</p>
+                <p class="text-sm text-gray-700 mb-4">Crea storyboards profesionales rápidamente</p>
+                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700">
+                    Ver Curso
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                <div class="badge bg-red-100 text-red-700 mb-3">Avanzado</div>
+                <h3 class="text-xl font-bold mb-2">Cortometrajes con IA</h3>
+                <p class="text-gray-600 mb-4">40 horas | $5,500 MXN</p>
+                <p class="text-sm text-gray-700 mb-4">De guion a pantalla - Proyecto completo</p>
+                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700">
+                    Ver Curso
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <p class="text-center text-gray-500 py-8">
+                    <span class="text-4xl mb-3 block">📚</span>
+                    <span class="font-bold">+ 8 cursos más de IA</span><br>
+                    <span class="text-sm">Worldbuilding, Fotografía, Ilustración y más</span>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SECCIÓN: MARKETING -->
+<section id="marketing" class="section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-5xl font-bold text-center mb-4 gradient-text">Estrategias de Marketing</h2>
+        <p class="text-center text-gray-600 text-xl mb-12">Plan integral de promoción y crecimiento</p>
+        
+        <div class="space-y-8">
+            
+            <!-- MARKETING DIGITAL -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl">
+                <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <span class="text-4xl">📱</span> Marketing Digital
+                </h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="border-2 border-purple-200 p-6 rounded-xl">
+                        <h4 class="font-bold text-xl mb-3 text-purple-700">SEO & Contenidos</h4>
+                        <ul class="space-y-2 text-sm text-gray-700 mb-4">
+                            <li>✓ Blog con artículos especializados</li>
+                            <li>✓ Keywords: "cursos IA arte México"</li>
+                            <li>✓ Guest posting en blogs de diseño</li>
+                            <li>✓ Video tutoriales YouTube</li>
+                        </ul>
+                        <p class="text-xs text-gray-500">💰 Presupuesto: $5-10k MXN/mes</p>
+                        <p class="text-xs text-green-600">📈 ROI: 6-12 meses orgánico</p>
+                    </div>
+
+                    <div class="border-2 border-blue-200 p-6 rounded-xl">
+                        <h4 class="font-bold text-xl mb-3 text-blue-700">Redes Sociales</h4>
+                        <ul class="space-y-2 text-sm text-gray-700 mb-4">
+                            <li>✓ Instagram: Portfolio estudiantes</li>
+                            <li>✓ TikTok: Tips virales IA/derecho</li>
+                            <li>✓ LinkedIn: Contenido profesional</li>
+                            <li>✓ Discord: Comunidad exclusiva</li>
+                        </ul>
+                        <p class="text-xs text-gray-500">💰 Presupuesto: $3-8k MXN/mes</p>
+                        <p class="text-xs text-green-600">📈 ROI: 3 meses engagement</p>
+                    </div>
+
+                    <div class="border-2 border-green-200 p-6 rounded-xl">
+                        <h4 class="font-bold text-xl mb-3 text-green-700">Publicidad Pagada</h4>
+                        <ul class="space-y-2 text-sm text-gray-700 mb-4">
+                            <li>✓ Google Ads: Alta intención</li>
+                            <li>✓ Facebook/IG Ads: 25-45 años</li>
+                            <li>✓ YouTube Ads: Pre-roll arte</li>
+                            <li>✓ Retargeting: Recuperar visitas</li>
+                        </ul>
+                        <p class="text-xs text-gray-500">💰 Presupuesto: $10-25k MXN/mes</p>
+                        <p class="text-xs text-green-600">📈 ROI: Inmediato, CAC bajo</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALIANZAS ESTRATÉGICAS -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl">
+                <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <span class="text-4xl">🤝</span> Alianzas Estratégicas
+                </h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-purple-50 p-6 rounded-xl border-2 border-purple-200">
+                        <h4 class="font-bold text-lg mb-2">🎓 Universidades</h4>
+                        <p class="text-sm text-gray-700 mb-2">Convenios para certificaciones conjuntas</p>
+                        <p class="text-xs text-purple-700">✓ Credibilidad académica</p>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-xl border-2 border-blue-200">
+                        <h4 class="font-bold text-lg mb-2">💻 Empresas Tech</h4>
+                        <p class="text-sm text-gray-700 mb-2">Patrocinios de herramientas IA</p>
+                        <p class="text-xs text-blue-700">✓ Reducción de costos</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-xl border-2 border-green-200">
+                        <h4 class="font-bold text-lg mb-2">🏢 Estudios/Agencias</h4>
+                        <p class="text-sm text-gray-700 mb-2">Programa de prácticas</p>
+                        <p class="text-xs text-green-700">✓ Empleabilidad directa</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ESTRATEGIA DE LANZAMIENTO -->
+            <div class="bg-gradient-to-r from-orange-500 to-red-500 p-8 rounded-2xl shadow-xl text-white">
+                <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <span class="text-4xl">🚀</span> Estrategia de Lanzamiento
+                </h3>
+                
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white/20 backdrop-blur p-4 rounded-xl">
+                        <p class="font-bold mb-1">Webinar Gratuito</p>
+                        <p class="text-sm opacity-90">"El futuro de la creatividad con IA"</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur p-4 rounded-xl">
+                        <p class="font-bold mb-1">Early Bird 30% OFF</p>
+                        <p class="text-sm opacity-90">Primeros 50 inscritos</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur p-4 rounded-xl">
+                        <p class="font-bold mb-1">Programa de Referidos</p>
+                        <p class="text-sm opacity-90">20% descuento por referido</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur p-4 rounded-xl">
+                        <p class="font-bold mb-1">Becas Parciales</p>
+                        <p class="text-sm opacity-90">3 becas del 50% por mérito</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur p-4 rounded-xl">
+                        <p class="font-bold mb-1">Garantía 14 días</p>
+                        <p class="text-sm opacity-90">Reembolso sin preguntas</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur p-4 rounded-xl">
+                        <p class="font-bold mb-1">Financiamiento</p>
+                        <p class="text-sm opacity-90">3-6 meses sin intereses</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN: NOMBRES WEB -->
+<section id="web" class="section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-5xl font-bold text-center mb-4 gradient-text">Nombres para el Sitio Web</h2>
+        <p class="text-center text-gray-600 text-xl mb-12">Opciones de branding para tu plataforma educativa</p>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-gray-200">
+                <h3 class="text-2xl font-bold mb-3">CreativoLegal.com</h3>
+                <div class="mb-4">
+                    <p class="text-green-700 mb-1"><strong>✓ Pros:</strong> Claro, memorable, describe perfectamente la oferta</p>
+                    <p class="text-red-700"><strong>✗ Contras:</strong> Algo genérico</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="badge bg-blue-100 text-blue-700">Descriptivo</span>
+                    <span class="badge bg-green-100 text-green-700">Memorable</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-gray-200">
+                <h3 class="text-2xl font-bold mb-3">ArteIA.Academy</h3>
+                <div class="mb-4">
+                    <p class="text-green-700 mb-1"><strong>✓ Pros:</strong> Moderno, tech-forward, domain .academy</p>
+                    <p class="text-red-700"><strong>✗ Contras:</strong> Limitado a IA, no refleja parte legal</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="badge bg-purple-100 text-purple-700">Moderno</span>
+                    <span class="badge bg-blue-100 text-blue-700">Tech</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-gray-200">
+                <h3 class="text-2xl font-bold mb-3">FusionCreativa.mx</h3>
+                <div class="mb-4">
+                    <p class="text-green-700 mb-1"><strong>✓ Pros:</strong> Representa fusión IA + Derecho, .mx local</p>
+                    <p class="text-red-700"><strong>✗ Contras:</strong> Menos específico sobre la oferta</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="badge bg-pink-100 text-pink-700">Creativo</span>
+                    <span class="badge bg-green-100 text-green-700">Local MX</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-gray-200">
+                <h3 class="text-2xl font-bold mb-3">ProtegeTuArte.com</h3>
+                <div class="mb-4">
+                    <p class="text-green-700 mb-1"><strong>✓ Pros:</strong> Llamada a acción directa, SEO friendly</p>
+                    <p class="text-red-700"><strong>✗ Contras:</strong> Enfocado solo en legal, pierde IA</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="badge bg-orange-100 text-orange-700">Call to Action</span>
+                    <span class="badge bg-blue-100 text-blue-700">SEO</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-gray-200">
+                <h3 class="text-2xl font-bold mb-3">IAyDerecho.Academy</h3>
+                <div class="mb-4">
+                    <p class="text-green-700 mb-1"><strong>✓ Pros:</strong> Descriptivo, profesional, domain .academy</p>
+                    <p class="text-red-700"><strong>✗ Contras:</strong> Nombre largo, menos memorable</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="badge bg-purple-100 text-purple-700">Profesional</span>
+                    <span class="badge bg-gray-100 text-gray-700">Largo</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-gray-200">
+                <h3 class="text-2xl font-bold mb-3">CreatorsHub.mx</h3>
+                <div class="mb-4">
+                    <p class="text-green-700 mb-1"><strong>✓ Pros:</strong> Internacional, amplio, comunidad</p>
+                    <p class="text-red-700"><strong>✗ Contras:</strong> En inglés, menos específico</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="badge bg-blue-100 text-blue-700">Internacional</span>
+                    <span class="badge bg-green-100 text-green-700">Comunidad</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border-2 border-gray-200">
+                <h3 class="text-2xl font-bold mb-3">ArteLegalTech.com</h3>
+                <div class="mb-4">
+                    <p class="text-green-700 mb-1"><strong>✓ Pros:</strong> Combina las 3 áreas perfectamente</p>
+                    <p class="text-red-700"><strong>✗ Contras:</strong> Poco memorable, nombre compuesto</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="badge bg-purple-100 text-purple-700">Completo</span>
+                    <span class="badge bg-gray-100 text-gray-700">Complejo</span>
+                </div>
+            </div>
+
+            <!-- RECOMENDADO -->
+            <div class="bg-gradient-to-r from-purple-100 to-pink-100 p-6 rounded-xl shadow-xl border-4 border-purple-500 relative">
+                <div class="absolute -top-3 left-6 bg-purple-600 text-white px-4 py-1 rounded-full text-sm font-bold">
+                    ⭐ RECOMENDADO
+                </div>
+                <h3 class="text-2xl font-bold mb-3 mt-2">NuevoCreador.com</h3>
+                <div class="mb-4">
+                    <p class="text-green-700 mb-1"><strong>✓ Pros:</strong> Inspirador, futuro, memorable, fácil de pronunciar</p>
+                    <p class="text-red-700"><strong>✗ Contras:</strong> Un poco genérico (pero inspirador)</p>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="badge bg-purple-200 text-purple-800">Memorable</span>
+                    <span class="badge bg-pink-200 text-pink-800">Inspirador</span>
+                    <span class="badge bg-blue-200 text-blue-800">Corto</span>
+                    <span class="badge bg-green-200 text-green-800">Positivo</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CRITERIOS DE SELECCIÓN -->
+        <div class="mt-12 bg-white p-8 rounded-2xl shadow-xl">
+            <h3 class="text-2xl font-bold mb-6 text-center">Criterios de Selección del Nombre</h3>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="text-4xl mb-2">🎯</div>
+                    <h4 class="font-bold mb-1">Memorable</h4>
+                    <p class="text-sm text-gray-600">Fácil de recordar y pronunciar</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2">📱</div>
+                    <h4 class="font-bold mb-1">Digital</h4>
+                    <p class="text-sm text-gray-600">Funciona en redes sociales</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2">🔍</div>
+                    <h4 class="font-bold mb-1">SEO</h4>
+                    <p class="text-sm text-gray-600">Optimizado para búsqueda</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2">🌍</div>
+                    <h4 class="font-bold mb-1">Escalable</h4>
+                    <p class="text-sm text-gray-600">Permite crecimiento</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- MODALES PARA ACADEMIAS (ejemplo Academia 1) -->
+<div id="modal-academia1" class="modal">
+    <div class="modal-content bg-white rounded-2xl max-w-5xl w-full mx-4 my-8 max-h-[90vh] overflow-y-auto p-8">
+        <div class="flex justify-between items-start mb-6">
+            <div>
+                <h2 class="text-4xl font-bold mb-2 gradient-text">Academia de Arte Digital con IA</h2>
+                <div class="flex gap-4 text-gray-600">
+                    <span class="flex items-center gap-2">⏱️ 6 meses</span>
+                    <span class="font-bold text-purple-600 text-2xl">$12,900 MXN</span>
+                </div>
+            </div>
+            <button onclick="closeModal('academia1')" class="text-gray-500 hover:text-gray-700 text-4xl leading-none">
+                ×
+            </button>
+        </div>
+
+        <p class="text-xl text-gray-700 mb-8">Domina las herramientas de IA para crear arte profesional desde cero hasta proyectos comerciales</p>
+
+        <h3 class="text-3xl font-bold mb-6">📚 Módulos del Programa</h3>
+        
+        <div class="space-y-6 mb-8">
+            <div class="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-500">
+                <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-bold text-xl">Módulo 1: Fundamentos de IA Generativa</h4>
+                    <span class="badge bg-purple-200 text-purple-800">4 semanas</span>
+                </div>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Historia y evolución de la IA en el arte</li>
+                    <li>• Modelos de difusión: DALL-E, Midjourney, Stable Diffusion</li>
+                    <li>• Principios de prompting efectivo</li>
+                    <li>• Ética y consideraciones legales</li>
+                    <li>• <strong>Proyecto:</strong> Portfolio básico de 10 imágenes</li>
+                </ul>
+            </div>
+
+            <div class="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-500">
+                <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-bold text-xl">Módulo 2: Técnicas Avanzadas de Creación</h4>
+                    <span class="badge bg-purple-200 text-purple-800">6 semanas</span>
+                </div>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Prompting avanzado y técnicas de refinamiento</li>
+                    <li>• Inpainting y outpainting profesional</li>
+                    <li>• Control de composición y estilos</li>
+                    <li>• Integración con herramientas tradicionales</li>
+                    <li>• <strong>Proyecto:</strong> Serie conceptual coherente</li>
+                </ul>
+            </div>
+
+            <div class="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-500">
+                <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-bold text-xl">Módulo 3: Ilustración y Character Design</h4>
+                    <span class="badge bg-purple-200 text-purple-800">5 semanas</span>
+                </div>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Creación de personajes consistentes</li>
+                    <li>• Desarrollo de mundos visuales</li>
+                    <li>• Técnicas de concept art</li>
+                    <li>• Del boceto a la imagen final</li>
+                    <li>• <strong>Proyecto:</strong> Diseño completo de personaje</li>
+                </ul>
+            </div>
+
+            <div class="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-500">
+                <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-bold text-xl">Módulo 4: Producción Comercial</h4>
+                    <span class="badge bg-purple-200 text-purple-800">6 semanas</span>
+                </div>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Workflow profesional con IA</li>
+                    <li>• Proyectos para clientes reales</li>
+                    <li>• Presupuestos y cotizaciones</li>
+                    <li>• Entrega de archivos profesionales</li>
+                    <li>• <strong>Proyecto:</strong> Campaña visual completa</li>
+                </ul>
+            </div>
+
+            <div class="bg-purple-50 p-6 rounded-xl border-l-4 border-purple-500">
+                <div class="flex justify-between items-start mb-3">
+                    <h4 class="font-bold text-xl">Módulo 5: Especialización y Portfolio</h4>
+                    <span class="badge bg-purple-200 text-purple-800">3 semanas</span>
+                </div>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• Desarrollo de estilo personal</li>
+                    <li>• Construcción de portfolio profesional</li>
+                    <li>• Marca personal y posicionamiento</li>
+                    <li>• <strong>Proyecto Final:</strong> Portfolio comercial completo</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div>
+                <h3 class="text-2xl font-bold mb-4">📊 Evaluación</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500 text-xl">✓</span>
+                        <span>5 Proyectos modulares (60%)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500 text-xl">✓</span>
+                        <span>Proyecto Final (30%)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500 text-xl">✓</span>
+                        <span>Participación y ejercicios (10%)</span>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold mb-4">📋 Requisitos</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <span class="text-yellow-500 text-xl">★</span>
+                        <span>Conocimientos básicos de diseño</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-yellow-500 text-xl">★</span>
+                        <span>Computadora con GPU recomendada</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-yellow-500 text-xl">★</span>
+                        <span>Portafolio digital (no obligatorio)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-8 rounded-xl mb-6">
+            <h3 class="text-3xl font-bold mb-3">🎓 Certificación Oficial</h3>
+            <p class="text-xl">Certificado de Especialista en Arte Digital con IA</p>
+<p class="mt-2 opacity-90">Al completar exitosamente el programa recibirás una certificación oficial que avalará tus conocimientos y habilidades profesionales.</p>
+</div><button class="w-full bg-purple-600 text-white py-4 rounded-xl font-bold text-xl hover:bg-purple-700 transition-colors shadow-lg">
+            Inscribirme Ahora →
+        </button>
+    </div>
+</div>
+
+<!-- CTA FINAL -->
+<section class="bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 text-white py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-4xl sm:text-5xl font-bold mb-6">
+            ¿Listo para Transformar tu Carrera?
+        </h2>
+        <p class="text-xl sm:text-2xl mb-8 opacity-90">
+            Únete a más de 1,000 creadores que ya están dominando la IA y protegiendo su trabajo
+        </p>
+        <button class="bg-white text-purple-600 px-12 py-5 rounded-full font-bold text-xl hover:bg-purple-100 transition-all transform hover:scale-105 shadow-2xl">
+            Comienza Tu Transformación Hoy
+        </button>
+        <p class="mt-6 text-sm opacity-75">✓ 14 días de garantía · ✓ Financiamiento disponible · ✓ Becas parciales</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h4 class="font-bold text-lg mb-4">Academia</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">Nosotros</a></li>
+                    <li><a href="#" class="hover:text-white">Instructores</a></li>
+                    <li><a href="#" class="hover:text-white">Testimonios</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Programas</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">Academias</a></li>
+                    <li><a href="#" class="hover:text-white">Cursos</a></li>
+                    <li><a href="#" class="hover:text-white">Talleres</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Recursos</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white">Blog</a></li>
+                    <li><a href="#" class="hover:text-white">Tutoriales</a></li>
+                    <li><a href="#" class="hover:text-white">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Contacto</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li>📧 info@academia.com</li>
+                    <li>📱 +52 55 1234 5678</li>
+                    <li>📍 Ciudad de México</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center">
+            <p class="text-gray-400 mb-2">© 2024 Academia IA & Derecho Creativo. Todos los derechos reservados.</p>
+            <p class="text-gray-500 text-sm">Una iniciativa de <a href="https://www.vaqueroyabogados.com" target="_blank" class="text-purple-400 hover:text-purple-300">www.vaqueroyabogados.com</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // NAVEGACIÓN ENTRE SECCIONES
+    function showSection(sectionId) {
+        // Ocultar todas las secciones
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // Mostrar sección seleccionada
+        document.getElementById(sectionId).classList.add('active');
+        
+        // Actualizar nav-links activos
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // MODALES
+    function openModal(academiaId) {
+        const modal = document.getElementById(`modal-${academiaId}`);
+        if (modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeModal(academiaId) {
+        const modal = document.getElementById(`modal-${academiaId}`);
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    // Cerrar modal al hacer clic fuera
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    // TABS DE CURSOS
+    function showCursoTab(tipo) {
+        // Implementar lógica de tabs si se agregan más cursos
+        console.log('Mostrando cursos de tipo:', tipo);
+    }
+
+    // MENÚ MÓVIL
+    function toggleMenu() {
+        alert('Menú móvil - Implementar navegación responsive');
+    }
+
+    // ANIMACIÓN DE CONTADORES
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stats-counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.innerText.replace('+', ''));
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    counter.innerText = target + (counter.innerText.includes('+') ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    counter.innerText = Math.floor(current) + (counter.innerText.includes('+') ? '+' : '');
+                }
+            }, 30);
+        });
+    }
+
+    // Ejecutar animación al cargar
+    window.addEventListener('load', () => {
+        setTimeout(animateCounters, 500);
+    });
+</script></body>
+</html>
